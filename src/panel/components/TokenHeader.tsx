@@ -89,7 +89,7 @@ export function TokenHeader({ name, symbol, chain, address, isFavorited, onManua
             target="_blank"
             rel="noopener noreferrer"
           >
-            🚀 去 BYDFi 交易
+            🚀 去 GMGN 交易
           </a>
         ) : (
           <a

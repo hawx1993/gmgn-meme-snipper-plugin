@@ -27,7 +27,7 @@
   "content_scripts": [
     {
       "js": [
-        "assets/index.js-loader-oJcCsN3k.js"
+        "assets/index.js-loader-lUSs5jXk.js"
       ],
       "matches": [
         "<all_urls>"
@@ -52,8 +52,8 @@
       "resources": [
         "assets/jsx-runtime-DL3pYoz3.js",
         "assets/WarningOutlined-jH_GPrzC.js",
-        "assets/constants-FzQkIiLJ.js",
-        "assets/index.js-Bsa6S9FN.js"
+        "assets/constants-DYI7X31G.js",
+        "assets/index.js-FsBP8pQa.js"
       ],
       "use_dynamic_url": false
     }

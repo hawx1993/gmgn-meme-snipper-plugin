@@ -142,7 +142,7 @@ function Toolbar({ address, chain, rect, mode, onClose }: ToolbarProps) {
               onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#4338CA'; }}
               onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#4F46E5'; }}
             >
-              🧠 去 BYDFi 查看聪明钱
+              🧠 去 GMGN 查看聪明钱
             </button>
           ) : (
             <button
@@ -151,7 +151,7 @@ function Toolbar({ address, chain, rect, mode, onClose }: ToolbarProps) {
               onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#4338CA'; }}
               onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#4F46E5'; }}
             >
-              🚀 去 BYDFi 交易
+              🚀 去 GMGN 交易
             </button>
           )
         )}
@@ -162,7 +162,7 @@ function Toolbar({ address, chain, rect, mode, onClose }: ToolbarProps) {
             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#4338CA'; }}
             onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#4F46E5'; }}
           >
-            🚀 去 BYDFi 交易
+            🚀 去 GMGN 交易
           </button>
         )}
         <button style={S.closeButton} onClick={onClose}>✕</button>

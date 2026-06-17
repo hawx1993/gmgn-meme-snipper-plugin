@@ -251,7 +251,7 @@ function TokenTooltipCard({ data }: { data: TokenTooltipData }) {
           onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#D97706'; }}
           onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#F59E0B'; }}
         >
-          去 BYDFi 交易
+          去 Gmgn 交易
         </button>
       </div>
     </div>

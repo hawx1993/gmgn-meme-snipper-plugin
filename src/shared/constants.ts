@@ -33,7 +33,7 @@ export const CHAIN_CONFIG = {
     label: 'Solana',
     badge: 'SOL',
     color: '#9945FF',
-    bydfiChainName: 'solana',
+    bydfiChainName: 'sol',
   },
   bsc: {
     label: 'BSC',
