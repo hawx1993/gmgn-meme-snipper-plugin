@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "MemeScout",
+  "version": "1.0.0",
+  "description": "Detect and analyze meme coin contract addresses on any webpage",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "public/icons/icon16.png",
+      "48": "public/icons/icon48.png",
+      "128": "public/icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "assets/index.js-loader-oJcCsN3k.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "side_panel": {
+    "default_path": "src/panel/index.html"
+  },
+  "icons": {
+    "16": "public/icons/icon16.png",
+    "48": "public/icons/icon48.png",
+    "128": "public/icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "assets/jsx-runtime-DL3pYoz3.js",
+        "assets/WarningOutlined-jH_GPrzC.js",
+        "assets/constants-FzQkIiLJ.js",
+        "assets/index.js-Bsa6S9FN.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}
