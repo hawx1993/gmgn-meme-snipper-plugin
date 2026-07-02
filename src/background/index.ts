@@ -143,9 +143,12 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   }
 
   if (message.type === 'GET_TRENDING_TOKENS') {
-    const { chain } = message.payload;
+    const { chain, marketCapMin, marketCapMax } = message.payload;
     const gmgnChain = toGmgnChain(chain as any);
-    getTrendingTokens(gmgnChain, '5m', 'change5m', 100)
+    getTrendingTokens(gmgnChain, '5m', 'change5m', 100, {
+      min: marketCapMin,
+      max: marketCapMax,
+    })
       .then((tokens) => sendResponse({ tokens }))
       .catch((err) => sendResponse({ tokens: [], error: err.message }));
     return true;

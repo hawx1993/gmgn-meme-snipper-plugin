@@ -2,9 +2,20 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import type { Chain } from '../../shared/types';
 import type { GmgnTrendingToken } from '../../shared/gmgn';
 
-interface Props {
-  chain: Chain;
+interface MarketCapFilterOption {
+  value: string;
+  label: string;
+  min?: number;
+  max?: number;
 }
+
+const MARKET_CAP_FILTERS: MarketCapFilterOption[] = [
+  { value: 'gte_100k', label: '全部 ≥10w 美金', min: 100_000 },
+  { value: '100k_500k', label: '>10w 且 ≤50w 美金', min: 100_000, max: 500_000 },
+  { value: '500k_2m', label: '>50w 且 ≤200w 美金', min: 500_000, max: 2_000_000 },
+  { value: '2m_50m', label: '>200w 且 ≤5000w 美金', min: 2_000_000, max: 50_000_000 },
+  { value: 'gt_5m', label: '>500w 美金', min: 5_000_000 },
+];
 
 function formatUsd(n: number): string {
   if (n >= 1e9) return `$${(n / 1e9).toFixed(2)}B`;
@@ -33,13 +44,18 @@ export function AnomalyPanel({ chain }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const [lastUpdate, setLastUpdate] = useState<number>(0);
+  const [marketCapFilter, setMarketCapFilter] = useState(MARKET_CAP_FILTERS[0]);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const fetchTrending = useCallback(async () => {
     try {
       const response = await chrome.runtime.sendMessage({
         type: 'GET_TRENDING_TOKENS',
-        payload: { chain },
+        payload: {
+          chain,
+          marketCapMin: marketCapFilter.min,
+          marketCapMax: marketCapFilter.max,
+        },
       });
       if (response?.error) {
         setError(response.error);
@@ -53,7 +69,7 @@ export function AnomalyPanel({ chain }: Props) {
       setLoading(false);
       setLastUpdate(Date.now());
     }
-  }, [chain]);
+  }, [chain, marketCapFilter]);
 
   useEffect(() => {
     if (paused) return;
@@ -72,6 +88,12 @@ export function AnomalyPanel({ chain }: Props) {
 
   const togglePause = () => setPaused((p) => !p);
 
+  const handleMarketCapFilterChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const next = MARKET_CAP_FILTERS.find((option) => option.value === event.target.value) || MARKET_CAP_FILTERS[0];
+    setMarketCapFilter(next);
+    setLoading(true);
+  };
+
   return (
     <div className="anomaly">
       <div className="anomaly-header">
@@ -82,9 +104,19 @@ export function AnomalyPanel({ chain }: Props) {
             {lastUpdate ? new Date(lastUpdate).toLocaleTimeString('zh-CN') : ''}
           </span>
         </div>
-        <button className="pause-btn" onClick={togglePause}>
-          {paused ? '▶ 继续' : '⏸ 暂停'}
-        </button>
+        <div className="anomaly-controls">
+          <label className="market-cap-filter">
+            <span>市值过滤</span>
+            <select value={marketCapFilter.value} onChange={handleMarketCapFilterChange}>
+              {MARKET_CAP_FILTERS.map((option) => (
+                <option key={option.value} value={option.value}>{option.label}</option>
+              ))}
+            </select>
+          </label>
+          <button className="pause-btn" onClick={togglePause}>
+            {paused ? '▶ 继续' : '⏸ 暂停'}
+          </button>
+        </div>
       </div>
 
       {loading && tokens.length === 0 && (
@@ -189,6 +221,7 @@ export function AnomalyPanel({ chain }: Props) {
           display: flex;
           justify-content: space-between;
           align-items: center;
+          gap: 10px;
           padding: 8px 12px;
           background: #ffffff;
           border-radius: 8px;
@@ -203,7 +236,36 @@ export function AnomalyPanel({ chain }: Props) {
           display: flex;
           align-items: center;
           gap: 6px;
+          flex: 1;
+          min-width: 0;
           flex-direction: row;
+        }
+        .anomaly-controls {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex: 0 0 auto;
+        }
+        .market-cap-filter {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          color: #6B7280;
+          font-size: 11px;
+          font-weight: 600;
+          white-space: nowrap;
+        }
+        .market-cap-filter select {
+          height: 26px;
+          max-width: 164px;
+          padding: 2px 22px 2px 8px;
+          border: 1px solid #D1D5DB;
+          border-radius: 6px;
+          background: #F9FAFB;
+          color: #374151;
+          font-size: 11px;
+          font-weight: 600;
+          cursor: pointer;
         }
         .live-dot {
           width: 8px;
@@ -229,6 +291,7 @@ export function AnomalyPanel({ chain }: Props) {
           border-radius: 6px;
           cursor: pointer;
           font-family: inherit;
+          white-space: nowrap;
         }
         .pause-btn:hover {
           background: #E0E7FF;
@@ -408,6 +471,22 @@ export function AnomalyPanel({ chain }: Props) {
         .age {
           font-size: 10px;
           color: #9CA3AF;
+        }
+        @media (max-width: 420px) {
+          .anomaly-header {
+            align-items: stretch;
+            flex-direction: column;
+          }
+          .anomaly-controls {
+            justify-content: space-between;
+          }
+          .market-cap-filter {
+            flex: 1;
+          }
+          .market-cap-filter select {
+            flex: 1;
+            max-width: none;
+          }
         }
       `}</style>
     </div>
