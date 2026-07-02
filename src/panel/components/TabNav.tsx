@@ -4,10 +4,10 @@ type Tab = 'favorites' | 'potential' | 'onchain' | 'risk' | 'anomaly' | 'smart_m
 
 const TABS: { key: Tab; label: string; icon: React.ReactNode }[] = [
   { key: 'favorites', label: '收藏', icon: <StarOutlined /> },
+  { key: 'anomaly', label: '异动分析', icon: <BarChartOutlined /> },
   { key: 'potential', label: '潜力分析', icon: <ThunderboltOutlined /> },
   { key: 'onchain', label: '链上数据', icon: <LinkOutlined /> },
   { key: 'risk', label: '风险雷达', icon: <WarningOutlined /> },
-  { key: 'anomaly', label: '异动分析', icon: <BarChartOutlined /> },
   { key: 'smart_money', label: '聪明钱追踪', icon: <RadarChartOutlined /> },
 ];
 

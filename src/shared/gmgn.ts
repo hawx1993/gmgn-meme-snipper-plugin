@@ -601,6 +601,7 @@ export async function getTrendingTokens(
   interval: '1m' | '5m' | '1h' | '6h' | '24h' = '5m',
   orderBy: string = 'change5m',
   limit: number = 100,
+  marketCapRange: { min?: number; max?: number } = {},
 ): Promise<GmgnTrendingToken[]> {
   const apiKey = await getGmgnApiKey();
   if (!apiKey) throw new Error('GMGN_API_KEY_NOT_CONFIGURED');
@@ -610,6 +611,8 @@ export async function getTrendingTokens(
     order_by: orderBy,
     direction: 'desc',
     limit,
+    min_marketcap: marketCapRange.min,
+    max_marketcap: marketCapRange.max,
   });
   // API nests data: { code, data: { rank: [...] } }
   const inner = result.data ?? result;
